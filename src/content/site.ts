@@ -12,15 +12,16 @@ export type LinkItem = { label: string; href: string; external?: boolean };
 
 export const site = {
   name: "Sri Sai Hemanth Bollepalli",
-  role: "Medical AI researcher",
+  role: "AI Researcher & Research Engineer",
   locationLine: "Medical image analysis · Sydney, Australia",
-  title: "Sri Sai Hemanth Bollepalli · Medical AI Researcher",
+  title: "Sri Sai Hemanth Bollepalli · AI Researcher & Research Engineer",
   description:
     "Sri Sai Hemanth Bollepalli, medical AI researcher. Brain metastasis segmentation on MRI (BraTS-METS, MICCAI 2026), knee MRI from report-derived labels, skin lesion diagnosis and atrial fibrillation detection from ECGs.",
   /** Set to the deployed origin (no trailing slash) so social cards resolve. See README. */
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "",
   email: "sshemanthofficial@gmail.com",
   profiles: [
+    { label: "ORCID", href: "https://orcid.org/0009-0009-8684-6763", icon: "external" },
     { label: "GitHub", href: "https://github.com/sshemanth", icon: "github" },
     { label: "LinkedIn", href: "https://linkedin.com/in/sshemanth", icon: "linkedin" },
   ],
@@ -157,7 +158,7 @@ export const publications = {
       year: "2026",
       title: "Region-Aware Residual Encoder nnU-Net for Multi-Region Brain Metastasis Segmentation",
       author: "S. S. H. Bollepalli",
-      venue: "BraTS-METS Challenge, MICCAI 2026",
+      venue: "MICCAI 2026 Workshops and Challenges · Springer LNCS 17253",
       links: [
         { label: "Paper", href: "https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html", external: true },
         { label: "Code", href: "https://github.com/sshemanth/brats2026", external: true },
@@ -244,8 +245,8 @@ export const projects = {
         { value: "9,794", caption: "Chapman-Shaoxing ECGs, external test only, 18.2% AF" },
       ],
       finding: null as string | null,
-      note: "Experiments are still running.",
-      links: [] as LinkItem[],
+      note: "Research repository documents the evaluation protocol; final results are not asserted here.",
+      links: [{ label: "Code", href: "https://github.com/sshemanth/af-ecg-xai", external: true }, { label: "Software DOI", href: "https://doi.org/10.5281/zenodo.24052057", external: true }] as LinkItem[],
     },
   ],
 };
@@ -262,12 +263,15 @@ export const themes = {
 };
 
 export const technology = {
-  label: "Expertise",
-  heading: "Research methods & technical expertise",
+  label: "Technical expertise",
+  heading: "Technical expertise",
   groups: [
-    { title: "Medical imaging", items: ["Multi-region MRI segmentation", "Residual encoder nnU-Net", "Primus transformers", "Multimodal diagnosis"] },
-    { title: "Reliable machine learning", items: ["Lesion-level evaluation", "Patient-grouped validation", "Weak supervision", "Conformal prediction (ongoing)"] },
-    { title: "Model development", items: ["PyTorch", "CUDA", "Hugging Face Transformers", "Medical vision-language models"] },
+    { title: "Deep learning & medical imaging", items: ["PyTorch", "nnU-Net v2", "MONAI", "timm", "Primus V3-S", "ConvNeXt"] },
+    { title: "Foundation models & multimodal AI", items: ["Hugging Face Transformers", "MedGemma", "Qwen", "Ollama", "ChemBERTa", "PyTorch Geometric"] },
+    { title: "Reliable AI & interpretability", items: ["Conformal prediction", "Calibration", "Applicability domains", "Integrated Gradients", "SHAP", "GNNExplainer"] },
+    { title: "Scientific & accelerated computing", items: ["RDKit", "CUDA", "PyTorch MPS", "Weights & Biases", "ClearML"] },
+    { title: "Research deployment & systems", items: ["FastAPI", "Docker", "Google Cloud", "TypeScript", "Node.js", "SQLite"] },
+    { title: "Verifiable engineering", items: ["Ed25519 signatures", "Merkle proofs", "SHA-256", "Transactional ledgers", "Terraform", "Litestream"] },
   ],
 };
 
@@ -285,3 +289,14 @@ export const contact = {
   heading: "Open to PhD positions",
   body: "I am looking for a PhD position in medical image analysis. If your group works on similar problems, I would be glad to talk.",
 };
+
+export const software = [
+ { title:"TRUST-ADMET", category:"Research software · Molecular AI", description:"Reproducible molecular property prediction across classical models, graph neural networks and ChemBERTa, with calibration, applicability-domain analysis, uncertainty and external validation.", detail:"Repository profile reports external AUROC above 0.91 after removing 1,325 overlapping molecules. Software archived on Zenodo.", links:[{label:"Repository",href:"https://github.com/sshemanth/trust-admet",external:true},{label:"Software DOI",href:"https://doi.org/10.5281/zenodo.20997791",external:true}] as LinkItem[] },
+ { title:"AF-ECG-XAI", category:"Research software · Explainable AI", description:"Cross-hospital atrial fibrillation evaluation with attribution faithfulness, occlusion and counterfactual tests against an RR-only baseline.", detail:"Archived research software; no final performance claim.",links:[{label:"Repository",href:"https://github.com/sshemanth/af-ecg-xai",external:true},{label:"Software DOI",href:"https://doi.org/10.5281/zenodo.24052057",external:true}] as LinkItem[] }
+];
+export const engineering = [
+ {title:"DealX",category:"Enterprise systems · Private beta",description:"Commitment CRM with a tenant-scoped evidence ledger, portable verification bundles, SHA-256 hash chains and Ed25519-signed Merkle checkpoints.",detail:"Independent penetration testing remains an outstanding milestone.",links:[{label:"Repository",href:"https://github.com/sshemanth/dealx",external:true}] as LinkItem[]},
+ {title:"Tallyx",category:"Financial systems · Implemented prototype",description:"Double-entry accounting and GST engine with fixed-point money, immutable journal corrections and transactional voucher numbering.",detail:"SQLite-backed application; no hosted demo or multi-user PostgreSQL deployment is currently claimed.",links:[{label:"Repository",href:"https://github.com/sshemanth/tallyx",external:true}] as LinkItem[]},
+ {title:"Industrial surface inspection",category:"Applied computer vision",description:"YOLOv8-based metal defect localisation using the NEU dataset, with batch and video workflows.",detail:"Research engineering project; no production validation claim.",links:[{label:"Repository",href:"https://github.com/sshemanth/metal-surface-defect-detection",external:true}] as LinkItem[]},
+ {title:"Neuro-fuzzy classification",category:"Computational intelligence",description:"Comparative evaluation of neural networks, boosting, stacking and self-constructing neuro-fuzzy inference (SONFIN).",detail:"Abalone age classification benchmark.",links:[{label:"Repository",href:"https://github.com/sshemanth/abalone-age-classification",external:true}] as LinkItem[]}
+];
