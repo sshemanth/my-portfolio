@@ -94,7 +94,7 @@ export const path = {
       status: null as string | null,
       links: [
         { label: "Paper", href: "https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html", external: true },
-        { label: "Code", href: "https://github.com/sshemanth/brain-tumor-segmentation", external: true },
+        { label: "Code", href: "https://github.com/sshemanth/brats2026", external: true },
       ] as LinkItem[],
     },
     {
@@ -160,7 +160,7 @@ export const publications = {
       venue: "BraTS-METS Challenge, MICCAI 2026",
       links: [
         { label: "Paper", href: "https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html", external: true },
-        { label: "Code", href: "https://github.com/sshemanth/brain-tumor-segmentation", external: true },
+        { label: "Code", href: "https://github.com/sshemanth/brats2026", external: true },
         { label: "Method and results", href: "#step-1" },
       ] as LinkItem[],
       bibtex: `@inproceedings{bollepalli2026regionaware,
