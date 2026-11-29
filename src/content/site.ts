@@ -25,7 +25,7 @@ export const site = {
     { label: "GitHub", href: "https://github.com/sshemanth", icon: "github" },
     { label: "LinkedIn", href: "https://linkedin.com/in/sshemanth", icon: "linkedin" },
   ],
-  footer: "Sri Sai Hemanth Bollepalli · Medical AI Researcher",
+  footer: "Sri Sai Hemanth Bollepalli",
   year: "© 2026",
 } as const;
 
@@ -45,8 +45,8 @@ export const hero = {
   secondary: { label: "Email me", href: `mailto:${site.email}` },
   work: {
     label: "Recent work",
-    lead: "I segment brain metastases on post-treatment MRI, including the resection cavity left after surgery, which standard models handle worst.",
-    rest: "I also work with knee MRI, dermatology images and 12-lead ECGs. In each project I look for the cases where the model fails, and I check its results on data it was never tuned on.",
+    lead: "My research focuses on machine learning that remains reliable beyond the training distribution, particularly in medical imaging and clinical AI.",
+    rest: "I investigate lesion-level segmentation, weak supervision from clinical text, multimodal diagnosis, uncertainty quantification and the faithfulness of model explanations.",
   },
 };
 
@@ -182,7 +182,7 @@ export const projects = {
     {
       year: "2026",
       title: "Knee MRI abnormality detection from report-derived labels",
-      context: "Two-person team · RSNA 2026 Knee Abnormality Detection",
+      context: "RSNA 2026 Knee Abnormality Detection",
       question: "Can twelve knee abnormalities be detected on MRI without expert image labels?",
       body: "The radiology reports are written in six languages. A rule-based labeller, MedGemma-4B and a 27B Qwen model running locally on a laptop each score every report, and their averaged scores train a 2.5D ConvNeXt with one attention map per finding.",
       charts: [
@@ -291,7 +291,7 @@ export const contact = {
 };
 
 export const software = [
- { title:"TRUST-ADMET", category:"Research software · Molecular AI", description:"Reproducible molecular property prediction across classical models, graph neural networks and ChemBERTa, with calibration, applicability-domain analysis, uncertainty and external validation.", detail:"Repository profile reports external AUROC above 0.91 after removing 1,325 overlapping molecules. Software archived on Zenodo.", links:[{label:"Repository",href:"https://github.com/sshemanth/trust-admet",external:true},{label:"Software DOI",href:"https://doi.org/10.5281/zenodo.20997791",external:true}] as LinkItem[] },
+ { title:"TRUST-ADMET", category:"Research software · Molecular AI", description:"Reproducible molecular property prediction across classical models, graph neural networks and ChemBERTa, with calibration, applicability-domain analysis, uncertainty and external validation.", detail:"External AUROC above 0.91 after excluding 1,325 overlapping molecules, as reported in the project profile. Archived on Zenodo.", links:[{label:"Repository",href:"https://github.com/sshemanth/trust-admet",external:true},{label:"Software DOI",href:"https://doi.org/10.5281/zenodo.20997791",external:true}] as LinkItem[] },
  { title:"AF-ECG-XAI", category:"Research software · Explainable AI", description:"Cross-hospital atrial fibrillation evaluation with attribution faithfulness, occlusion and counterfactual tests against an RR-only baseline.", detail:"Archived research software; no final performance claim.",links:[{label:"Repository",href:"https://github.com/sshemanth/af-ecg-xai",external:true},{label:"Software DOI",href:"https://doi.org/10.5281/zenodo.24052057",external:true}] as LinkItem[] }
 ];
 export const engineering = [
