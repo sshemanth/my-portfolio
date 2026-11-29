@@ -1,12 +1,13 @@
 import { hero, site } from "@/content/site";
+import { asset } from "@/lib/asset";
 import { Icon } from "@/components/ui/Icon";
 
 /** One screen with the name and links, then the short introduction straight after it. */
 export function Hero() {
   return (
     <section id="top" className="hero" aria-label="Introduction">
-      <div className="hero-veil" aria-hidden="true" />
-      <div className="wrap">
+      
+      <div className="wrap editorial-hero">
         <div className="beat beat-1">
           <p className="eyebrow">{site.locationLine}</p>
           <h1 className="hero-name">{site.name}</h1>
@@ -21,6 +22,7 @@ export function Hero() {
             ))}
           </ul>
         </div>
+        <figure className="hero-plate" data-reveal><img src={asset("hero-network/poster-landscape-1600.webp")} alt={hero.posterAlt} width={1600} height={900} /><figcaption>Medical AI · Research systems</figcaption></figure>
         <div className="beat beat-2" data-reveal>
           <p className="eyebrow">{hero.work.label}</p>
           <p className="hero-lead">{hero.work.lead}</p>

@@ -31,7 +31,7 @@ export const metadata: Metadata = {
   icons: { icon: asset("icon.svg") },
 };
 
-export const viewport: Viewport = { themeColor: "#fafafd", colorScheme: "light" };
+export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
 /**
  * Runs before first paint. Decides whether scroll-driven motion is allowed, so the pinned hero
