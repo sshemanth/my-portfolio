@@ -1,5 +1,4 @@
 import { Header } from "@/components/Header";
-import { Motion } from "@/components/Motion";
 import { Hero } from "@/components/hero/Hero";
 import { Contact, Education, Facts, Footer, Projects, Publications, ResearchPath, Technology, Themes } from "@/components/sections/Sections";
 import { site } from "@/content/site";
@@ -31,7 +30,6 @@ export default function Page() {
         </div>
       </main>
       <Footer />
-      <Motion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     </>
   );

@@ -32,7 +32,7 @@ export const nav: LinkItem[] = [
   { label: "Research", href: "#path" },
   { label: "Publications", href: "#publications" },
   { label: "Projects", href: "#work" },
-  { label: "Technology", href: "#skills" },
+  { label: "Expertise", href: "#skills" },
   { label: "Education", href: "#education" },
   { label: "Contact", href: "#contact" },
 ];
@@ -262,14 +262,12 @@ export const themes = {
 };
 
 export const technology = {
-  label: "Technology",
-  heading: "Technology stack",
+  label: "Expertise",
+  heading: "Research methods & technical expertise",
   groups: [
-    { title: "Deep learning", items: ["Python", "PyTorch", "Hugging Face Transformers", "CUDA"] },
-    { title: "Data science", items: ["NumPy", "pandas", "SciPy", "scikit-learn", "OpenCV"] },
-    { title: "MLOps and tools", items: ["Docker", "Weights & Biases", "Jupyter", "Git", "GitHub"] },
-    { title: "Cloud and compute", items: ["AWS SageMaker", "Google Cloud Storage", "Kaggle", "Apple Silicon (MPS)"] },
-    { title: "Web development", items: ["Next.js", "Tailwind CSS", "Three.js", "GSAP", "Vercel"] },
+    { title: "Medical image analysis", items: ["nnU-Net · Residual encoder U-Net", "Primus · ConvNeXt · EfficientNet", "Multi-sequence MRI segmentation · Multimodal classification"] },
+    { title: "Machine learning & statistical methods", items: ["Conformal prediction · Uncertainty quantification (ongoing)", "Weak supervision · Radiology report-derived labels", "Lesion-level evaluation · External validation"] },
+    { title: "Deep learning & scientific computing", items: ["Python · PyTorch · CUDA", "Hugging Face Transformers · MedGemma · Qwen", "Weights & Biases · Docker"] },
   ],
 };
 
