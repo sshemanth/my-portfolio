@@ -5,8 +5,8 @@ import { Icon } from "@/components/ui/Icon";
 export function Hero() {
   return (
     <section id="top" className="hero" aria-label="Introduction">
-      <div className="hero-veil" aria-hidden="true" />
-      <div className="wrap">
+      
+      <div className="wrap editorial-hero">
         <div className="beat beat-1">
           <p className="eyebrow">{site.locationLine}</p>
           <h1 className="hero-name">{site.name}</h1>

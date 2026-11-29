@@ -1,49 +1,23 @@
 import type { Chart } from "@/content/site";
 
-/**
- * Horizontal bars for scores between 0 and 1. Values are printed next to every bar, so the chart
- * is readable without colour and exposes real text to assistive technology.
- */
+/** Research results as readable numerical tables, without graphical bars. */
 export function MetricChart({ chart }: { chart: Chart }) {
   return (
-    <figure className="chart" data-chart>
-      <figcaption className="chart-title">{chart.title}</figcaption>
-      {chart.kind === "pairs" ? (
-        <>
-          <p className="chart-legend" aria-hidden="true">
-            <span><i className="swatch" />{chart.legend[0]}</span>
-            <span><i className="swatch swatch-hi" />{chart.legend[1]}</span>
-          </p>
-          <ul className="chart-rows">
-            {chart.rows.map((r) => (
-              <li key={r.label} className="chart-row">
-                <span className="chart-label">{r.label}</span>
-                <span className="bars" aria-hidden="true">
-                  <span className="bar"><i className="bar-fill" style={{ width: `${r.from * 100}%` }} /></span>
-                  <span className="bar"><i className="bar-fill bar-hi" style={{ width: `${r.to * 100}%` }} /></span>
-                </span>
-                <span className="chart-value num">
-                  <span className="sr-only">{chart.legend[0]} </span>{r.from.toFixed(3)}
-                  <span aria-hidden="true"> → </span><span className="sr-only">, {chart.legend[1]} </span>
-                  <strong>{r.to.toFixed(3)}</strong>
-                </span>
-              </li>
-            ))}
-          </ul>
-        </>
-      ) : (
-        <ul className="chart-rows">
-          {chart.rows.map((r) => (
-            <li key={r.label} className="chart-row">
-              <span className="chart-label">{r.label}</span>
-              <span className="bars" aria-hidden="true">
-                <span className="bar"><i className={`bar-fill${r.highlight ? " bar-hi" : ""}`} style={{ width: `${r.value * 100}%` }} /></span>
-              </span>
-              <span className="chart-value num">{r.highlight ? <strong>{r.display}</strong> : r.display}</span>
-            </li>
-          ))}
-        </ul>
-      )}
-    </figure>
+    <div className="metric-table-wrap">
+      <table className="metric-table">
+        <caption>{chart.title}</caption>
+        {chart.kind === "pairs" ? (
+          <>
+            <thead><tr><th scope="col">Metric</th><th scope="col">{chart.legend[0]}</th><th scope="col">{chart.legend[1]}</th></tr></thead>
+            <tbody>{chart.rows.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.from.toFixed(3)}</td><td>{r.to.toFixed(3)}</td></tr>)}</tbody>
+          </>
+        ) : (
+          <>
+            <thead><tr><th scope="col">Metric</th><th scope="col">Result</th></tr></thead>
+            <tbody>{chart.rows.map((r) => <tr key={r.label}><th scope="row">{r.label}</th><td>{r.display}</td></tr>)}</tbody>
+          </>
+        )}
+      </table>
+    </div>
   );
 }

@@ -1,6 +1,6 @@
 import { contact, education, facts, path, projects, publications, site, technology, themes, type LinkItem } from "@/content/site";
 import { asset } from "@/lib/asset";
-import { Icon, Logo } from "@/components/ui/Icon";
+import { Icon } from "@/components/ui/Icon";
 import { MetricChart } from "@/components/ui/MetricChart";
 import { Bibtex } from "@/components/ui/Bibtex";
 
@@ -56,29 +56,19 @@ export function ResearchPath() {
         <SectionHead index="01" label={path.label} heading={path.heading} id="path-h" />
         <p className="sec-intro" data-reveal>{path.intro}</p>
         <div className="path-steps">
-          <span className="path-line" aria-hidden="true"><span className="path-line-fill" /></span>
+          
           <ol>
             {path.steps.map((s) => (
               <li key={s.id} id={s.id} className="step" data-now={s.status ? "" : undefined}>
                 <div className="step-rail">
-                  <span className="step-dot" aria-hidden="true" />
+                  
                   <span className="step-no num">{s.no}</span>
                   <span className="step-kind">{s.kind.map((k) => <span key={k}>{k}</span>)}</span>
                 </div>
                 <div className="step-body">
                   <h3 data-reveal>{s.title}</h3>
                   {s.body.map((p) => <p key={p.slice(0, 24)} className="prose" data-reveal>{p}</p>)}
-                  {s.figure && (
-                    <figure className="figure" data-reveal>
-                      <a href={asset(`${s.figure.src}-1600.jpg`)} target="_blank" rel="noopener noreferrer" aria-label="Open the framework diagram at full size in a new tab">
-                        <picture>
-                          <source type="image/webp" srcSet={`${asset(`${s.figure.src}-800.webp`)} 800w, ${asset(`${s.figure.src}-1600.webp`)} 1600w`} sizes="(min-width: 1000px) 760px, 92vw" />
-                          <img src={asset(`${s.figure.src}-1600.jpg`)} alt={s.figure.alt} width={s.figure.width} height={s.figure.height} loading="lazy" decoding="async" />
-                        </picture>
-                      </a>
-                      <figcaption>{s.figure.caption}</figcaption>
-                    </figure>
-                  )}
+                  {s.figure && <p className="note" data-reveal>{s.figure.caption} <a className="text-link" href={asset(`${s.figure.src}-1600.jpg`)} target="_blank" rel="noopener noreferrer">View research framework</a></p>}
                   {s.charts.length > 0 && (
                     <div className="charts" data-reveal>{s.charts.map((c) => <MetricChart key={c.title} chart={c} />)}</div>
                   )}
@@ -89,7 +79,7 @@ export function ResearchPath() {
                       <p>{s.open}</p>
                     </aside>
                   )}
-                  {s.status && <p className="status" data-reveal><span className="live-dot" aria-hidden="true" />{s.status}</p>}
+                  {s.status && <p className="status" data-reveal>{s.status}</p>}
                   {s.links.length > 0 && <p className="link-row" data-reveal><Links items={s.links} /></p>}
                 </div>
               </li>
@@ -194,7 +184,7 @@ export function Technology() {
             <div key={g.title} className="glass tech-group" data-reveal>
               <h3>{g.title}</h3>
               <ul>
-                {g.items.map((item) => <li key={item}><Logo name={item} />{item}</li>)}
+                {g.items.map((item) => <li key={item}>{item}</li>)}
               </ul>
             </div>
           ))}

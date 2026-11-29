@@ -1,7 +1,6 @@
 import { Header } from "@/components/Header";
 import { Motion } from "@/components/Motion";
 import { Hero } from "@/components/hero/Hero";
-import { NetworkBackground } from "@/components/NetworkBackground";
 import { Contact, Education, Facts, Footer, Projects, Publications, ResearchPath, Technology, Themes } from "@/components/sections/Sections";
 import { site } from "@/content/site";
 
@@ -17,7 +16,6 @@ const jsonLd = {
 export default function Page() {
   return (
     <>
-      <NetworkBackground />
       <Header />
       <main>
         <Hero />

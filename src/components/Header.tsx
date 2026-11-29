@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/content/site";
-import { Icon } from "@/components/ui/Icon";
 
 /** Site header. On narrow screens the links move into a dialog-style sheet with managed focus. */
 export function Header() {
@@ -30,8 +29,7 @@ export function Header() {
     if (!open) return;
     const panel = sheet.current!;
     const opener = toggle.current;
-    const wide = window.matchMedia("(min-width: 961px)");
-    const focusables = () => [opener!, ...panel.querySelectorAll<HTMLElement>("a[href], button")];
+    const focusables = () => [...panel.querySelectorAll<HTMLElement>("a[href], button")];
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") return setOpen(false);
       if (e.key !== "Tab") return;
@@ -39,20 +37,17 @@ export function Header() {
       if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     };
-    const onWide = () => wide.matches && setOpen(false);
     const main = document.querySelector("main"), footer = document.querySelector("footer");
     document.body.style.overflow = "hidden";
     main?.setAttribute("inert", "");
     footer?.setAttribute("inert", "");
     document.addEventListener("keydown", onKey);
-    wide.addEventListener("change", onWide);
-    panel.querySelector<HTMLElement>("a")?.focus();
+    panel.querySelector<HTMLElement>("button")?.focus();
     return () => {
       document.body.style.overflow = "";
       main?.removeAttribute("inert");
       footer?.removeAttribute("inert");
       document.removeEventListener("keydown", onKey);
-      wide.removeEventListener("change", onWide);
       opener?.focus();
     };
   }, [open]);
@@ -69,16 +64,16 @@ export function Header() {
         </nav>
         <a className="btn btn-solid btn-sm header-cta" href={`mailto:${site.email}`}>Get in touch</a>
         <button ref={toggle} className="menu-toggle" type="button" aria-expanded={open} aria-controls="menu-sheet" onClick={() => setOpen((v) => !v)}>
-          <Icon name={open ? "close" : "menu"} size={22} />
-          <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+          <span>{open ? "Close" : "Menu"}</span>
         </button>
       </div>
-      <div ref={sheet} id="menu-sheet" className="menu-sheet" hidden={!open}>
-        <nav className="wrap" aria-label="Main, mobile">
+      <div ref={sheet} id="menu-sheet" className="menu-sheet" role="dialog" aria-modal="true" aria-label="Navigation menu" hidden={!open}>
+        <nav className="wrap" aria-label="All sections">
+          <button className="editorial-close" onClick={() => setOpen(false)}>Close ×</button>
           {nav.map((n) => (
             <a key={n.href} href={n.href} onClick={() => setOpen(false)}>{n.label}</a>
           ))}
-          <a className="btn btn-solid" href={`mailto:${site.email}`} onClick={() => setOpen(false)}><Icon name="mail" />Get in touch</a>
+          <a className="btn btn-solid" href={`mailto:${site.email}`} onClick={() => setOpen(false)}>Get in touch</a>
         </nav>
       </div>
       <div className="scroll-progress" aria-hidden="true" />
