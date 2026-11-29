@@ -265,9 +265,9 @@ export const technology = {
   label: "Expertise",
   heading: "Research methods & technical expertise",
   groups: [
-    { title: "Medical image analysis", items: ["nnU-Net · Residual encoder U-Net", "Primus · ConvNeXt · EfficientNet", "Multi-sequence MRI segmentation · Multimodal classification"] },
-    { title: "Machine learning & statistical methods", items: ["Conformal prediction · Uncertainty quantification (ongoing)", "Weak supervision · Radiology report-derived labels", "Lesion-level evaluation · External validation"] },
-    { title: "Deep learning & scientific computing", items: ["Python · PyTorch · CUDA", "Hugging Face Transformers · MedGemma · Qwen", "Weights & Biases · Docker"] },
+    { title: "Medical imaging", items: ["Multi-region MRI segmentation", "Residual encoder nnU-Net", "Primus transformers", "Multimodal diagnosis"] },
+    { title: "Reliable machine learning", items: ["Lesion-level evaluation", "Patient-grouped validation", "Weak supervision", "Conformal prediction (ongoing)"] },
+    { title: "Model development", items: ["PyTorch", "CUDA", "Hugging Face Transformers", "Medical vision-language models"] },
   ],
 };
 

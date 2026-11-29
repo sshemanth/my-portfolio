@@ -14,19 +14,13 @@ export const metadata: Metadata = {
     type: "profile",
     title: site.title,
     description: site.description,
-    images: [{ url: asset("og.jpg"), width: 1200, height: 630, alt: "Sri Sai Hemanth Bollepalli, medical AI researcher, " }],
   },
-  twitter: { card: "summary_large_image", title: site.title, description: site.description, images: [asset("og.jpg")] },
+  twitter: { card: "summary", title: site.title, description: site.description },
   icons: { icon: asset("icon.svg") },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
 
-/**
- * Runs before first paint. Decides whether scroll-driven motion is allowed, so the pinned hero
- * layout is in place before hydration (no jump, correct scroll restoration on reload).
- * If the app script never takes over, a timer falls back to the static, fully readable layout.
- */
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
