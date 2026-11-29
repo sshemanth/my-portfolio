@@ -375,9 +375,9 @@ h1,h2,h3 { letter-spacing:-.01em; line-height:1.12; }
 .beat-1 { min-height:0; padding:0; max-width:none; }
 .hero-name { font-size:clamp(3rem,5.7vw,6rem); line-height:1.04; margin-left:0; overflow-wrap:break-word; }
 .hero-role { color:#626260; }
-.hero-plate { margin:0; min-width:0; }
-.hero-plate img { display:block; width:100%; aspect-ratio:3/4; object-fit:cover; filter:grayscale(1); background:#f3f3f3; }
-.hero-plate figcaption { border-top:1px dashed var(--line); margin-top:1rem; padding-top:1rem; font-size:.75rem; letter-spacing:.16em; text-transform:uppercase; }
+
+
+
 .beat-2 { grid-column:1/-1; max-width:80rem; padding:5rem 0; border-top:1px dashed var(--line); }
 .hero-lead { font-size:clamp(1.75rem,3vw,3rem); max-width:40ch; text-shadow:none; }
 .hero-rest { max-width:65ch; text-shadow:none; }
@@ -398,5 +398,39 @@ h1,h2,h3 { letter-spacing:-.01em; line-height:1.12; }
 .contact .eyebrow,.contact .profiles { justify-content:center; color:white; }
 .contact .profiles a,.contact .mail-link { color:white; }
 .site-footer { background:#191917; color:rgba(255,255,255,.7); border-color:rgba(255,255,255,.2); padding-block:3rem; }
-@media(max-width:1023px) { :root { --gutter:1.5rem; --section-y:6rem; } .editorial-hero { grid-template-columns:1fr; padding-top:7rem; } .hero-plate img { aspect-ratio:3/2; } .beat-2 { padding:3rem 0; } .nav-links { display:none; } }
+@media(max-width:1023px) { :root { --gutter:1.5rem; --section-y:6rem; } .editorial-hero { grid-template-columns:1fr; padding-top:7rem; }  .beat-2 { padding:3rem 0; } .nav-links { display:none; } }
 @media(prefers-reduced-motion:reduce) { .menu-sheet { animation:none; } }
+
+/* Text-first academic portfolio: no decorative artwork or graphical metrics. */
+:root { --wrap:72rem; --section-y:clamp(3rem,7vw,6rem); --sunken:#f5f5f5; --font-mono:var(--font-geist-mono),monospace; }
+.wrap { max-width:calc(var(--wrap) + 2 * var(--gutter)); }
+.editorial-hero { display:block; padding-top:clamp(7rem,14vw,12rem); }
+.editorial-hero .beat-1 { min-height:0; max-width:65rem; padding:0 0 3rem; justify-content:flex-start; }
+.hero-name { font-size:clamp(2.8rem,7vw,6.5rem); text-wrap:balance; }
+.editorial-hero .beat-2 { padding:2.5rem 0 4rem; max-width:65rem; }
+.hero-lead { max-width:48ch; }
+.eyebrow::before { content:none; }
+.profiles .icon,.text-link .icon,.actions .icon { display:none; }
+.profiles a,.text-link { text-decoration:underline; text-underline-offset:4px; }
+.menu-toggle { width:auto; padding-inline:12px; font-size:.85rem; text-transform:uppercase; letter-spacing:.12em; }
+.menu-sheet { background:white; color:var(--ink); }
+.menu-sheet nav a:not(.btn) { border-color:var(--line); }
+.menu-sheet .btn { background:var(--ink); color:white; }
+.contact { background:white; color:var(--ink); min-height:0; text-align:left; padding-block:var(--section-y); }
+.contact .wrap { max-width:calc(var(--wrap) + 2 * var(--gutter)); }
+.contact h2,.contact .eyebrow,.contact .profiles a,.contact .mail-link { color:var(--ink); }
+.contact-body { color:var(--ink-2); margin-inline:0; }
+.contact .eyebrow,.contact .profiles { justify-content:flex-start; }
+.site-footer { background:white; color:var(--ink-3); border-color:var(--line); }
+.glass { background:transparent; border:0; box-shadow:none; -webkit-backdrop-filter:none; backdrop-filter:none; }
+.project-cols { grid-template-columns:minmax(0,1fr); }
+.metric-table-wrap { overflow-x:auto; margin-block:1.5rem; }
+.metric-table { border-collapse:collapse; width:100%; font-size:.95rem; text-align:left; font-variant-numeric:tabular-nums; }
+.metric-table caption { text-align:left; font-weight:700; margin-bottom:.75rem; }
+.metric-table th,.metric-table td { padding:.75rem .5rem; border-bottom:1px solid var(--line); }
+.metric-table th { font-weight:500; }
+.metric-table thead th { color:var(--ink-3); font-size:.8rem; }
+.metric-table td { text-align:right; }
+.metric-table thead th:not(:first-child) { text-align:right; }
+.scroll-progress { display:none; }
+@media(max-width:600px) { .editorial-hero .beat-1 .profiles { display:flex; } .metric-table { font-size:.85rem; } }
