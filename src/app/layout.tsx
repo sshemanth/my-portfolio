@@ -1,31 +1,4 @@
-import type { Metadata, Viewport } from "next";
-import { GeistSans } from "geist/font/sans";
-import { site } from "@/content/site";
-import { asset } from "@/lib/asset";
-import "./globals.css";
-
-
-export const metadata: Metadata = {
-  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
-  title: site.title,
-  description: site.description,
-  authors: [{ name: site.name }],
-  openGraph: {
-    type: "profile",
-    title: site.title,
-    description: site.description,
-  },
-  twitter: { card: "summary", title: site.title, description: site.description },
-  icons: { icon: asset("icon.svg") },
-};
-
-export const viewport: Viewport = { themeColor: "#ffffff", colorScheme: "light" };
-
-
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return (
-    <html lang="en" className={GeistSans.variable}>
-      <body>{children}</body>
-    </html>
-  );
-}
+import type {Metadata,Viewport} from "next";import {GeistSans} from "geist/font/sans";import {site} from "@/content/site";import {Navigation,Footer} from "@/components/Academic";import "./globals.css";
+export const metadata:Metadata={metadataBase:new URL(site.url),title:site.title,description:site.description,authors:[{name:site.name}],alternates:{canonical:site.url+"/"},openGraph:{type:"profile",title:site.title,description:site.description,url:site.url+"/"},twitter:{card:"summary",title:site.title,description:site.description}};
+export const viewport:Viewport={themeColor:"#ffffff",colorScheme:"light"};
+export default function RootLayout({children}:Readonly<{children:React.ReactNode}>){return <html lang="en" className={GeistSans.variable}><body><a className="skip" href="#main">Skip to content</a><Navigation/>{children}<Footer/><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify({"@context":"https://schema.org","@type":"Person",name:site.name,url:site.url,jobTitle:site.role,sameAs:site.profiles.map(p=>p.href)}).replace(/</g,"\\u003c")}}/></body></html>}

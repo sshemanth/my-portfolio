@@ -1,0 +1,3 @@
+import {systems} from "@/content/catalogue";import {StudyList} from "@/components/Academic";import {site} from "@/content/site";import type {Metadata} from "next";
+export const metadata:Metadata={title:"Engineering | "+site.name,alternates:{canonical:site.url+"/engineering/"}};
+export default function Engineering(){return <main id="main" className="frame inner"><p className="eyebrow">Applied systems</p><h1>Engineering</h1><p className="intro">Selected work in verifiable enterprise software, deterministic accounting and applied AI.</p><section className="section"><StudyList items={systems}/></section></main>}

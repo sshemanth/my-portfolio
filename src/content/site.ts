@@ -12,13 +12,13 @@ export type LinkItem = { label: string; href: string; external?: boolean };
 
 export const site = {
   name: "Sri Sai Hemanth Bollepalli",
-  role: "AI Researcher & Research Engineer",
+  role: "AI Researcher · Medical Image Computing",
   locationLine: "Medical image analysis · Sydney, Australia",
-  title: "Sri Sai Hemanth Bollepalli · AI Researcher & Research Engineer",
+  title: "Sri Sai Hemanth Bollepalli | Trustworthy AI & Medical Image Computing",
   description:
-    "Sri Sai Hemanth Bollepalli, medical AI researcher. Brain metastasis segmentation on MRI (BraTS-METS, MICCAI 2026), knee MRI from report-derived labels, skin lesion diagnosis and atrial fibrillation detection from ECGs.",
+    "Research portfolio of Sri Sai Hemanth Bollepalli: medical image computing, trustworthy machine learning, molecular AI, explainability and reproducible scientific software.",
   /** Set to the deployed origin (no trailing slash) so social cards resolve. See README. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "",
+  url: process.env.NEXT_PUBLIC_SITE_URL || "https://sshemanth.github.io/my-portfolio",
   email: "sshemanthofficial@gmail.com",
   profiles: [
     { label: "ORCID", href: "https://orcid.org/0009-0009-8684-6763", icon: "external" },
@@ -94,7 +94,7 @@ export const path = {
       open: "The cavity was still the weakest of the four regions, and lesions smaller than 27 mm³ did not improve.",
       status: null as string | null,
       links: [
-        { label: "Paper", href: "https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html", external: true },
+        { label: "Abstract", href: "https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html", external: true },
         { label: "Code", href: "https://github.com/sshemanth/brats2026", external: true },
       ] as LinkItem[],
     },
@@ -162,7 +162,7 @@ export const publications = {
       links: [
         { label: "Paper", href: "https://papers.miccai.org/miccai-2026-sat/BraTS_METS_008.html", external: true },
         { label: "Code", href: "https://github.com/sshemanth/brats2026", external: true },
-        { label: "Method and results", href: "#step-1" },
+        { label: "Method and results", href: "/research/brain-metastasis/" },
       ] as LinkItem[],
       bibtex: `@inproceedings{bollepalli2026regionaware,
   title     = {Region-Aware Residual Encoder nnU-Net for Multi-Region Brain Metastasis Segmentation},
