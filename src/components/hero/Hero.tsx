@@ -1,32 +1,95 @@
-import { hero, site } from "@/content/site";
+import Link from "next/link";
+import { Arrow } from "@/components/ui/Arrow";
+import { buttonClass } from "@/components/ui/button";
+import { CopyButton } from "@/components/ui/CopyButton";
 import { Icon } from "@/components/ui/Icon";
+import { Magnetic } from "@/components/ui/Magnetic";
+import { hero, site } from "@/content/profile";
 
-/** One screen with the name and links, then the short introduction straight after it. */
+/** First screen: the claim, who is making it, and three results that back it. */
 export function Hero() {
   return (
-    <section id="top" className="hero" aria-label="Introduction">
-      
-      <div className="wrap editorial-hero">
-        <div className="beat beat-1">
-          <p className="eyebrow">{site.locationLine}</p>
-          <h1 className="hero-name">{site.name}</h1>
-          <p className="hero-role">{site.role}</p>
-          <div className="actions">
-            <a className="btn btn-solid" href={hero.primary.href}>{hero.primary.label}<Icon name="arrow-down" /></a>
-            <a className="btn btn-ghost" href={hero.secondary.href}><Icon name="mail" />{hero.secondary.label}</a>
+    <section aria-labelledby="hero-title" className="shell pt-14 pb-16 lg:pt-24 lg:pb-24">
+      <p className="eyebrow">
+        {site.name}
+        <span aria-hidden="true"> / </span>
+        {site.role}
+      </p>
+
+      <div className="mt-6 grid gap-12 lg:grid-cols-12 lg:gap-6">
+        <div className="lg:col-span-8">
+          <h1 id="hero-title" className="max-w-[12ch] text-display text-balance">
+            {hero.headline.slice(0, -1).join(" ")} <span className="text-accent">{hero.headline.at(-1)}</span>
+          </h1>
+          <p className="measure mt-8 text-body-lg text-pretty text-ink-2">{hero.lede}</p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Magnetic>
+              <a href="#work" className={buttonClass("primary")}>
+                View the work
+                <Icon name="arrow-right" />
+              </a>
+            </Magnetic>
+            <Magnetic>
+              <CopyButton
+                text={site.email}
+                message="Email copied"
+                className={buttonClass("secondary")}
+                label={
+                  <>
+                    <span className="sm:hidden">Copy email</span>
+                    <span className="hidden font-mono sm:inline">{site.email}</span>
+                  </>
+                }
+              />
+            </Magnetic>
           </div>
-          <ul className="profiles" aria-label="Profiles">
-            {site.profiles.map((p) => (
-              <li key={p.href}><a href={p.href} target="_blank" rel="noopener noreferrer"><Icon name={p.icon} />{p.label}</a></li>
-            ))}
-          </ul>
         </div>
-        <div className="beat beat-2" data-reveal>
-          <p className="eyebrow">{hero.work.label}</p>
-          <p className="hero-lead">{hero.work.lead}</p>
-          <p className="hero-rest">{hero.work.rest}</p>
-        </div>
+
+        <dl className="lg:col-span-4 lg:self-end">
+          {hero.meta.map((item, i) => (
+            <div key={item.key} className="grid grid-cols-[4.5rem_1fr] gap-4 border-t border-hairline py-3 last:border-b">
+              <dt className="eyebrow pt-0.5">{item.key}</dt>
+              <dd className="flex items-baseline gap-2 text-small text-ink">
+                {i === 0 && <span aria-hidden="true" className="h-1.5 w-1.5 shrink-0 -translate-y-px rounded-full bg-accent" />}
+                {item.value}
+              </dd>
+            </div>
+          ))}
+        </dl>
       </div>
+
+      <ul
+        aria-label="Headline results"
+        className="mt-16 grid gap-px overflow-hidden rounded-md border border-hairline bg-hairline md:grid-cols-3"
+      >
+        {hero.proof.map((item) => (
+          <li key={item.href} className="bg-surface">
+            <Link
+              href={item.href}
+              className="group flex h-full flex-col p-6 transition-colors duration-200 ease-swift hover:bg-canvas"
+            >
+              <p className="font-mono text-metric text-ink">
+                {item.from && (
+                  <>
+                    <span className="text-ink-3">{item.from}</span>
+                    <span className="text-ink-3">
+                      <Arrow />
+                    </span>
+                    <span className="sr-only"> to </span>
+                  </>
+                )}
+                {item.value}
+              </p>
+              <p className="mt-3 flex-1 text-small text-pretty text-ink-2">{item.label}</p>
+              <p className="mt-5 inline-flex items-center gap-1 text-small font-medium text-ink transition-colors duration-200 ease-swift group-hover:text-accent">
+                Read the case study
+                <Icon name="arrow-right" className="transition-transform duration-200 ease-swift group-hover:translate-x-0.5" />
+              </p>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

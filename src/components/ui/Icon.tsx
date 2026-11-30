@@ -1,32 +1,49 @@
-import { logos } from "@/content/logos";
+import type { ReactNode } from "react";
 
-const strokes: Record<string, React.ReactNode> = {
-  "arrow-up-right": <path d="M7 17 17 7M8 7h9v9" />,
-  "arrow-down": <path d="M12 5v14M6 13l6 6 6-6" />,
-  mail: (<><rect x="3" y="5" width="18" height="14" rx="2.5" /><path d="m4 7 8 6 8-6" /></>),
-  linkedin: (<><rect x="3" y="3" width="18" height="18" rx="3" /><path d="M8 10.5V17M8 7.5v.01M12 17v-3.5a2 2 0 0 1 4 0V17M12 10.5V17" /></>),
-  menu: <path d="M4 8h16M4 16h16" />,
-  close: <path d="M6 6l12 12M18 6 6 18" />,
-  copy: (<><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V6a2 2 0 0 1 2-2h8" /></>),
-  check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
-};
+const paths = {
+  "arrow-right": <path d="M3 8h10M9 4l4 4-4 4" />,
+  "arrow-left": <path d="M13 8H3M7 4 3 8l4 4" />,
+  "arrow-up-right": <path d="M5 11l6-6M6 5h5v5" />,
+  copy: (
+    <>
+      <rect x="5.5" y="5.5" width="8" height="8" rx="1.5" />
+      <path d="M10.5 5.5V4A1.5 1.5 0 0 0 9 2.5H4A1.5 1.5 0 0 0 2.5 4v5A1.5 1.5 0 0 0 4 10.5h1.5" />
+    </>
+  ),
+  check: <path d="M3.5 8.5l3 3 6-7" />,
+  search: (
+    <>
+      <circle cx="7" cy="7" r="4.5" />
+      <path d="M10.5 10.5l3 3" />
+    </>
+  ),
+  close: <path d="M4 4l8 8M12 4l-8 8" />,
+  print: (
+    <>
+      <path d="M4.5 6V2.5h7V6M4.5 11.5h-2v-5h11v5h-2" />
+      <rect x="4.5" y="9.5" width="7" height="4" />
+    </>
+  ),
+} satisfies Record<string, ReactNode>;
 
-/** Decorative icon. Pair it with visible text or an aria-label on the parent control. */
-export function Icon({ name, size = 16 }: { name: string; size?: number }) {
-  if (name === "github") return <Logo name="_github" size={size} />;
+export type IconName = keyof typeof paths;
+
+/** 16px line icon. Decorative: the label next to it carries the meaning. */
+export function Icon({ name, className }: { name: IconName; className?: string }) {
   return (
-    <svg className="icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      {strokes[name]}
-    </svg>
-  );
-}
-
-export function Logo({ name, size = 18 }: { name: string; size?: number }) {
-  const logo = logos[name];
-  if (!logo) return <span className="logo-dot" aria-hidden="true" />;
-  return (
-    <svg className="icon" width={size} height={size} viewBox={logo.viewBox} fill="currentColor" aria-hidden="true" focusable="false">
-      {logo.d.map((d, i) => <path key={i} d={d} />)}
+    <svg
+      viewBox="0 0 16 16"
+      width="16"
+      height="16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      className={className}
+    >
+      {paths[name]}
     </svg>
   );
 }
