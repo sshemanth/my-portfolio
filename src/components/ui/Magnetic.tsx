@@ -2,11 +2,13 @@
 
 import { motion, useMotionValue, useReducedMotion, useSpring } from "motion/react";
 import type { PointerEvent, ReactNode } from "react";
+import { cn } from "@/lib/cn";
 import { MAGNETIC_RANGE, spring } from "@/lib/motion";
 
 /**
  * Makes its child lean a few pixels towards the pointer and press in on tap.
  * Off for touch pointers and for visitors who prefer reduced motion.
+ * The press is plain CSS so the wrapper never becomes a tab stop of its own.
  */
 export function Magnetic({ children, className }: { children: ReactNode; className?: string }) {
   const reduce = useReducedMotion();
@@ -29,9 +31,11 @@ export function Magnetic({ children, className }: { children: ReactNode; classNa
 
   return (
     <motion.span
-      className={className ?? "inline-flex"}
+      className={cn(
+        "inline-flex transition-[scale] duration-100 ease-swift active:scale-[0.98] motion-reduce:active:scale-100",
+        className,
+      )}
       style={{ x: springX, y: springY }}
-      whileTap={reduce ? undefined : { scale: 0.98 }}
       onPointerMove={follow}
       onPointerLeave={release}
     >

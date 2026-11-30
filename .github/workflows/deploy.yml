@@ -1,4 +1,4 @@
-# Parked here on purpose. Move to .github/workflows/ to deploy to GitHub Pages on push to main.
+# Builds the static export and deploys it to GitHub Pages on every push to main.
 name: Deploy to GitHub Pages
 on:
   push:

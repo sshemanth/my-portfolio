@@ -21,7 +21,7 @@ export function Footer() {
             </li>
           ))}
           <li>
-            <Link href="/cv/" className="link">
+            <Link href="/cv/" className="link inline-flex items-center">
               CV
             </Link>
           </li>

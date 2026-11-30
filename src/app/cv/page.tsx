@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 function Section({ title, children }: { title: string; children: ReactNode }) {
   const id = `cv-${title.toLowerCase().replace(/\s+/g, "-")}`;
   return (
-    <section aria-labelledby={id} className="grid gap-x-6 gap-y-3 border-t border-hairline py-6 sm:grid-cols-[9rem_1fr] print:py-3">
+    <section aria-labelledby={id} className="grid gap-x-6 gap-y-3 border-t border-hairline py-6 sm:grid-cols-[9rem_1fr] print:grid-cols-[7rem_1fr] print:py-2">
       <h2 id={id} className="eyebrow pt-1">
         {title}
       </h2>
@@ -30,7 +30,7 @@ const bare = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\
 export default function CV() {
   return (
     <main id="main" className="shell max-w-[56rem] py-12 lg:py-16 print:max-w-none print:p-0">
-      <header className="pb-8 print:pb-4">
+      <header className="pb-8 print:pb-3">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
             <h1 className="text-h1 print:text-h2">{site.name}</h1>
@@ -42,7 +42,7 @@ export default function CV() {
             <PrintButton />
           </div>
         </div>
-        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-small text-ink-2 print:mt-3">
+        <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-1 font-mono text-small text-ink-2 print:mt-2">
           <li>
             <a href={`mailto:${site.email}`} className="link text-ink">
               {site.email}
@@ -120,7 +120,7 @@ export default function CV() {
       <Section title="Selected work">
         <ul className="divide-y divide-hairline">
           {projects.map((project) => (
-            <li key={project.slug} className="grid gap-x-6 gap-y-0.5 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[1fr_auto] print:py-1.5">
+            <li key={project.slug} className="grid gap-x-6 gap-y-0.5 py-2.5 first:pt-0 last:pb-0 sm:grid-cols-[1fr_auto] print:grid-cols-[1fr_auto] print:py-1">
               <p className="text-small">
                 <Link href={`/work/${project.slug}/`} className="font-semibold text-ink hover:text-accent">
                   {project.cardTitle}

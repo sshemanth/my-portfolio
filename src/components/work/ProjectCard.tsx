@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Link from "next/link";
 import { Figure } from "@/components/charts/Figure";
 import { Arrow } from "@/components/ui/Arrow";
@@ -17,10 +17,11 @@ import { TagButton } from "./TagButton";
  */
 export function ProjectCard({ project }: { project: Project }) {
   const { metric } = project;
+  const reduce = useReducedMotion();
 
   return (
     <motion.article
-      whileHover={{ y: -2 }}
+      whileHover={reduce ? undefined : { y: -2 }}
       transition={spring.card}
       className="group @container relative flex h-full flex-col rounded-md border border-hairline bg-surface p-6 transition-[border-color,box-shadow] duration-200 ease-swift hover:border-hairline-strong hover:shadow-lift"
     >

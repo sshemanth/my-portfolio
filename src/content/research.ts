@@ -36,7 +36,7 @@ export const software = [
   },
   {
     title: "AF-ECG-XAI",
-    detail: "Cross-hospital atrial fibrillation evaluation with attribution testing. Zenodo, 2026.",
+    detail: "Code for the manuscript “Deep ECG Atrial Fibrillation Detectors Rely on Absent P-Waves Rather Than RR Irregularity”. Zenodo, v1.0.0, 2026.",
     doi: "10.5281/zenodo.24052057",
     href: "https://doi.org/10.5281/zenodo.24052057",
     caseStudy: "/work/af-ecg/",

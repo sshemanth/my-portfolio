@@ -13,8 +13,13 @@ createServer((req, res) => {
   let file = path.join(root, path.normalize(decodeURIComponent(req.url.split("?")[0])));
   if (!file.startsWith(root)) return res.writeHead(403).end();
   if (existsSync(file) && statSync(file).isDirectory()) file = path.join(file, "index.html");
-  if (!existsSync(file)) return res.writeHead(404, { "content-type": "text/html" }).end("Not found");
-  const immutable = /\/(_next\/static|hero)\//.test(file);
+  if (!existsSync(file)) {
+    // Same as GitHub Pages: an unknown address gets the exported 404 page.
+    const notFound = path.join(root, "404.html");
+    res.writeHead(404, { "content-type": "text/html; charset=utf-8" });
+    return existsSync(notFound) ? createReadStream(notFound).pipe(res) : res.end("Not found");
+  }
+  const immutable = /\/_next\/static\//.test(file);
   res.writeHead(200, { "content-type": types[path.extname(file)] ?? "application/octet-stream", "content-length": statSync(file).size, "cache-control": immutable ? "public, max-age=31536000, immutable" : "no-cache" });
   createReadStream(file).pipe(res);
 }).listen(port, () => console.log(`Serving out/ at http://localhost:${port}`));

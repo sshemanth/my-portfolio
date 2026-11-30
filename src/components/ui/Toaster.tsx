@@ -1,12 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useEffect, useState } from "react";
 import { TOAST } from "@/lib/events";
 
 /** One polite status line at the bottom of the screen: "Email copied". */
 export function Toaster() {
   const [note, setNote] = useState<{ id: number; text: string } | null>(null);
+  const reduce = useReducedMotion();
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -36,7 +37,7 @@ export function Toaster() {
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
-            transition={{ duration: 0.16 }}
+            transition={{ duration: reduce ? 0 : 0.16 }}
             className="rounded-sm bg-ink px-4 py-2.5 text-small font-medium text-white shadow-lift"
           >
             {note.text}

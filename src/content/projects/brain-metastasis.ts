@@ -133,7 +133,7 @@ export const brainMetastasis: Project = {
       },
       {
         kind: "table",
-        title: "Missed-cavity analysis by size",
+        title: "Found and missed by cavity size",
         columns: ["Cavity volume", "Found", "Missed"],
         rows: [
           ["27 to 100 mm³", "3", "3"],
@@ -141,7 +141,7 @@ export const brainMetastasis: Project = {
           ["1,000 to 10,000 mm³", "13", "1"],
           ["Over 10,000 mm³", "7", "0"],
         ],
-        note: "Ten of the fourteen missed cavities had a predicted probability below 0.1, too low for any threshold to recover. Three had been found and then removed by a post-processing rule, which the ensemble drops.",
+        note: "This breakdown counts 31 found and 14 missed, and was taken before the last post-processing change. Ten of the 14 missed cavities had a predicted probability below 0.1, too low for any threshold to recover. Three had been found by the model and then removed by the rule that kept cavities inside the whole tumour. The final post-processing drops that rule, and the 34 of 45 above is counted after that change.",
       },
     ],
     closing:

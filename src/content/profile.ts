@@ -7,8 +7,6 @@ import type { DomainId, LinkItem } from "./types";
 
 export const site = {
   name: "Sri Sai Hemanth Bollepalli",
-  /** Citation form, used where the full name does not fit. */
-  shortName: "S. S. H. Bollepalli",
   role: "Medical image analysis",
   title: "Sri Sai Hemanth Bollepalli · Medical AI, tested where it fails",
   description:
@@ -49,12 +47,11 @@ export const domains: Record<DomainId, string> = {
 export const filterDomains: DomainId[] = ["medical-imaging", "clinical-signals", "molecular-ai", "systems"];
 
 export const hero = {
-  eyebrow: "Sri Sai Hemanth Bollepalli",
   headline: ["Medical AI,", "tested where", "it fails."],
   lede: "I build segmentation and detection models for medical imaging, then check what they learned: external hospitals, hidden test sets, and simple baselines that are hard to beat.",
   meta: [
-    { key: "Status", value: "Open to PhD positions" },
-    { key: "Based", value: "Sydney, Australia" },
+    { key: "Status", value: site.status },
+    { key: "Based", value: site.location },
     { key: "Now", value: "Master of AI, UTS · coursework completed" },
   ],
   /** Three results, each linking to the case study that explains it. */

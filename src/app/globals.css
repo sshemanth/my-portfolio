@@ -246,12 +246,17 @@
 
 @media print {
   @page {
-    margin: 14mm;
+    size: A4;
+    margin: 12mm 14mm;
   }
 
   html {
     background: #fff;
-    font-size: 10.5pt;
+    font-size: 9.5pt;
+  }
+
+  body {
+    min-height: 0;
   }
 
   [data-no-print] {
